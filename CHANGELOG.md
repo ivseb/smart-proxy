@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.15 — chart 0.10.15
+
+Dependency updates, released automatically after the tests, the end-to-end suite and the vulnerability scan passed:
+
+- Bump the kubernetes group with 3 updates
+
 ## 2.8.14 — chart 0.10.14
 
 Dependency updates, released automatically after the tests, the end-to-end suite and the vulnerability scan passed:
