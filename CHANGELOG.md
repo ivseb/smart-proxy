@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.16 — chart 0.10.16
+
+Dependency updates, released automatically after the tests, the end-to-end suite and the vulnerability scan passed:
+
+- Bump the dashboard group in /web/dashboard with 9 updates
+
 ## 2.8.15 — chart 0.10.15
 
 Dependency updates, released automatically after the tests, the end-to-end suite and the vulnerability scan passed:
