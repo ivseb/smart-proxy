@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.17 — chart 0.10.17
+
+Dependency updates, released automatically after the tests, the end-to-end suite and the vulnerability scan passed:
+
+- Bump cross-spawn
+
 ## 2.8.16 — chart 0.10.16
 
 Dependency updates, released automatically after the tests, the end-to-end suite and the vulnerability scan passed:
