@@ -1,0 +1,40 @@
+name: Vulnerabilities (Regia)
+
+# SBOM and vulnerability scan of the published image, sent to Regia (the reusable workflow is in
+# ivseb/regia-pipeline): after the image of a release is published, every week for the version in
+# production (new CVEs appear after the release), and when Regia asks for it («Rilancia
+# l'analisi»: Regia starts this workflow with the GitHub App and the inputs below).
+on:
+  workflow_run:
+    workflows: ["Docker Build and Push"]
+    types: [completed]
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      regia_operation: { type: string, required: false }
+      cve: { type: string, required: false }
+      package: { type: string, required: false }
+      fix_branch: { type: string, required: false }
+      environment: { type: string, required: false }
+
+permissions:
+  contents: read
+
+jobs:
+  vulnerabilities:
+    # After Docker Build and Push only for a release tag (v…), not for main or pull requests.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event != 'pull_request' &&
+       startsWith(github.event.workflow_run.head_branch, 'v'))
+    uses: ivseb/regia-pipeline/.github/workflows/vulnerabilita.yml@v1
+    with:
+      service: smart-proxy
+      regia-url: https://mytrack.sbhouse.it
+      image: docker.io/isebben/smart-proxy
+      version: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || '' }}
+      regia-operation: ${{ inputs.regia_operation }}
+    secrets:
+      regia-token: ${{ secrets.REGIA_TOKEN }}
