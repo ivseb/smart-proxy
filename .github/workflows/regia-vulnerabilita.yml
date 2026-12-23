@@ -32,7 +32,7 @@ jobs:
     uses: ivseb/regia-pipeline/.github/workflows/vulnerabilita.yml@v1
     with:
       service: smart-proxy
-      regia-url: https://mytrack.sbhouse.it
+      regia-url: https://mytrack-dev.sbhouse.it
       image: docker.io/isebben/smart-proxy
       version: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || '' }}
       regia-operation: ${{ inputs.regia_operation }}
